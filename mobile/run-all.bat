@@ -1,0 +1,6 @@
+@echo off
+echo Starting Mobile App (Expo)...
+start cmd /k "cd mobile && npx expo start"
+
+echo Starting Desktop Admin (Vite)...
+start cmd /k "npm run dev"
