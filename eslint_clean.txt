@@ -1,0 +1,820 @@
+﻿[0m
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\.expo\types\router.d.ts[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\cart.tsx[24m
+  [2m11:46[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     [2m@typescript-eslint/no-explicit-any[22m
+  [2m17:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchCart` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\cart.tsx:17:7
+  15 |   useFocusEffect(
+  16 |     useCallback(() => {
+> 17 |       fetchCart();
+     |       ^^^^^^^^^ `fetchCart` accessed before it is declared
+  18 |     }, [])
+  19 |   );
+  20 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\cart.tsx:21:3
+  19 |   );
+  20 |
+> 21 |   const fetchCart = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |     try {
+     | ^^^^^^^^^
+> 23 |       setLoading(true);
+     ΓÇª
+     | ^^^^^^^^^
+> 55 |     }
+     | ^^^^^^^^^
+> 56 |   };
+     | ^^^^^ `fetchCart` is declared here
+  57 |
+  58 |   const updateQuantity = async (cartItemId: string, newQuantity: number) => {
+  59 |     if (newQuantity < 1) {  [2mreact-hooks/immutability[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\index.tsx[24m
+  [2m12:44[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+  [2m18:10[22m  [31merror[39m  'currentSlide' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [2m@typescript-eslint/no-unused-vars[22m
+  [2m22:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchProducts` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\index.tsx:22:7
+  20 |   useFocusEffect(
+  21 |     React.useCallback(() => {
+> 22 |       fetchProducts();
+     |       ^^^^^^^^^^^^^ `fetchProducts` accessed before it is declared
+  23 |       
+  24 |       // Fallback polling every 3 seconds in case Realtime SQL wasn't run
+  25 |       const pollInterval = setInterval(() => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\index.tsx:48:3
+  46 |   }, []);
+  47 |
+> 48 |   const fetchProducts = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 49 |     try {
+     | ^^^^^^^^^
+> 50 |       const { data, error } = await supabase
+     ΓÇª
+     | ^^^^^^^^^
+> 69 |     }
+     | ^^^^^^^^^
+> 70 |   };
+     | ^^^^^ `fetchProducts` is declared here
+  71 |
+  72 |   const categories = ['All', 'Living Room', 'Bedroom', 'Dining', 'Outdoor', 'Office', 'Storage'];
+  73 |  [2mreact-hooks/immutability[22m
+  [2m84:43[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\profile.tsx[24m
+   [2m11:42[22m   [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2m@typescript-eslint/no-explicit-any[22m
+   [2m17:7[22m    [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\profile.tsx:17:7
+  15 |   useFocusEffect(
+  16 |     useCallback(() => {
+> 17 |       fetchProfile();
+     |       ^^^^^^^^^^^^ `fetchProfile` accessed before it is declared
+  18 |     }, [])
+  19 |   );
+  20 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\(tabs)\profile.tsx:21:3
+  19 |   );
+  20 |
+> 21 |   const fetchProfile = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |     try {
+     | ^^^^^^^^^
+> 23 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 43 |     }
+     | ^^^^^^^^^
+> 44 |   };
+     | ^^^^^ `fetchProfile` is declared here
+  45 |
+  46 |   const handleSignOut = async () => {
+  47 |     await supabase.auth.signOut();  [2mreact-hooks/immutability[22m
+  [2m107:184[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2m@typescript-eslint/no-explicit-any[22m
+  [2m109:46[22m   [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\all-products.tsx[24m
+  [2m11:44[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2m@typescript-eslint/no-explicit-any[22m
+  [2m18:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchProducts` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\all-products.tsx:18:7
+  16 |   useFocusEffect(
+  17 |     React.useCallback(() => {
+> 18 |       fetchProducts();
+     |       ^^^^^^^^^^^^^ `fetchProducts` accessed before it is declared
+  19 |       
+  20 |       // Fallback polling every 3 seconds
+  21 |       const pollInterval = setInterval(() => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\all-products.tsx:42:3
+  40 |   }, []);
+  41 |
+> 42 |   const fetchProducts = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 43 |     try {
+     | ^^^^^^^^^
+> 44 |       const { data, error } = await supabase
+     ΓÇª
+     | ^^^^^^^^^
+> 62 |     }
+     | ^^^^^^^^^
+> 63 |   };
+     | ^^^^^ `fetchProducts` is declared here
+  64 |
+  65 |   const handleAddToCart = async (product: any) => {
+  66 |     try {  [2mreact-hooks/immutability[22m
+  [2m65:43[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx[24m
+   [2m8:16[22m  [31merror[39m  'height' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                [2m@typescript-eslint/no-unused-vars[22m
+  [2m21:25[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:21:25
+  19 |
+  20 |   const panResponder = useRef(
+> 21 |     PanResponder.create({
+     |                         ^
+> 22 |       onMoveShouldSetPanResponder: () => true,
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |       onPanResponderMove: Animated.event(
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 24 |         [null, { dx: pan.x, dy: pan.y }],
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 25 |         { useNativeDriver: false }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |       ),
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |       onPanResponderRelease: () => {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 28 |         pan.extractOffset();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 29 |       },
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 30 |     })
+     | ^^^^^^ Passing a ref to a function may read its value during render
+  31 |   ).current;
+  32 |
+  33 |   if (!permission) {  [2mreact-hooks/refs[22m
+  [2m24:9[22m   [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:24:9
+  22 |       onMoveShouldSetPanResponder: () => true,
+  23 |       onPanResponderMove: Animated.event(
+> 24 |         [null, { dx: pan.x, dy: pan.y }],
+     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Passing a ref to a function may read its value during render
+  25 |         { useNativeDriver: false }
+  26 |       ),
+  27 |       onPanResponderRelease: () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         [2mreact-hooks/refs[22m
+  [2m24:16[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:24:16
+  22 |       onMoveShouldSetPanResponder: () => true,
+  23 |       onPanResponderMove: Animated.event(
+> 24 |         [null, { dx: pan.x, dy: pan.y }],
+     |                ^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  25 |         { useNativeDriver: false }
+  26 |       ),
+  27 |       onPanResponderRelease: () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                [2mreact-hooks/refs[22m
+  [2m24:22[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:24:22
+  22 |       onMoveShouldSetPanResponder: () => true,
+  23 |       onPanResponderMove: Animated.event(
+> 24 |         [null, { dx: pan.x, dy: pan.y }],
+     |                      ^^^^^ Cannot access ref value during render
+  25 |         { useNativeDriver: false }
+  26 |       ),
+  27 |       onPanResponderRelease: () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             [2mreact-hooks/refs[22m
+  [2m24:33[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:24:33
+  22 |       onMoveShouldSetPanResponder: () => true,
+  23 |       onPanResponderMove: Animated.event(
+> 24 |         [null, { dx: pan.x, dy: pan.y }],
+     |                                 ^^^^^ Cannot access ref value during render
+  25 |         { useNativeDriver: false }
+  26 |       ),
+  27 |       onPanResponderRelease: () => {                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  [2mreact-hooks/refs[22m
+  [2m61:22[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:61:22
+  59 |           {imageUrl && (
+  60 |             <Animated.View
+> 61 |               style={{
+     |                      ^
+> 62 |                 transform: [
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 |                   { translateX: pan.x },
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 |                   { translateY: pan.y },
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 |                   { scale: scale }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 |                 ],
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 67 |               }}
+     | ^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  68 |               {...panResponder.panHandlers}
+  69 |             >
+  70 |               <Image                                                                                                                                                                                                                                                                                                               [2mreact-hooks/refs[22m
+  [2m62:28[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:62:28
+  60 |             <Animated.View
+  61 |               style={{
+> 62 |                 transform: [
+     |                            ^
+> 63 |                   { translateX: pan.x },
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 64 |                   { translateY: pan.y },
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 65 |                   { scale: scale }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 66 |                 ],
+     | ^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  67 |               }}
+  68 |               {...panResponder.panHandlers}
+  69 |             >                                                                                                                                                                                                                                                                                                                                                                                                       [2mreact-hooks/refs[22m
+  [2m63:19[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:63:19
+  61 |               style={{
+  62 |                 transform: [
+> 63 |                   { translateX: pan.x },
+     |                   ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  64 |                   { translateY: pan.y },
+  65 |                   { scale: scale }
+  66 |                 ],                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2mreact-hooks/refs[22m
+  [2m63:33[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:63:33
+  61 |               style={{
+  62 |                 transform: [
+> 63 |                   { translateX: pan.x },
+     |                                 ^^^^^ Cannot access ref value during render
+  64 |                   { translateY: pan.y },
+  65 |                   { scale: scale }
+  66 |                 ],                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          [2mreact-hooks/refs[22m
+  [2m64:19[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:64:19
+  62 |                 transform: [
+  63 |                   { translateX: pan.x },
+> 64 |                   { translateY: pan.y },
+     |                   ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  65 |                   { scale: scale }
+  66 |                 ],
+  67 |               }}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              [2mreact-hooks/refs[22m
+  [2m64:33[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:64:33
+  62 |                 transform: [
+  63 |                   { translateX: pan.x },
+> 64 |                   { translateY: pan.y },
+     |                                 ^^^^^ Cannot access ref value during render
+  65 |                   { scale: scale }
+  66 |                 ],
+  67 |               }}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                [2mreact-hooks/refs[22m
+  [2m68:19[22m  [31merror[39m  Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx:68:19
+  66 |                 ],
+  67 |               }}
+> 68 |               {...panResponder.panHandlers}
+     |                   ^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  69 |             >
+  70 |               <Image 
+  71 |                 source={{ uri: imageUrl as string }}                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2mreact-hooks/refs[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\checkout.tsx[24m
+   [2m1:27[22m  [31merror[39m    'useEffect' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-unused-vars[22m
+  [2m13:46[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+  [2m14:42[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+  [2m15:52[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+  [2m22:7[22m   [31merror[39m    Error: Cannot access variable before it is declared
+
+`fetchData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\checkout.tsx:22:7
+  20 |   useFocusEffect(
+  21 |     React.useCallback(() => {
+> 22 |       fetchData();
+     |       ^^^^^^^^^ `fetchData` accessed before it is declared
+  23 |     }, [])
+  24 |   );
+  25 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\checkout.tsx:26:3
+  24 |   );
+  25 |
+> 26 |   const fetchData = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |     try {
+     | ^^^^^^^^^
+> 28 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 69 |     }
+     | ^^^^^^^^^
+> 70 |   };
+     | ^^^^^ `fetchData` is declared here
+  71 |
+  72 |   const getTotal = () => {
+  73 |     return cartItems.reduce((sum, item) => {  [2mreact-hooks/immutability[22m
+  [2m23:8[22m   [33mwarning[39m  React Hook React.useCallback has a missing dependency: 'fetchData'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                [2mreact-hooks/exhaustive-deps[22m
+  [2m62:38[22m  [31merror[39m    'cartError' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      [2m@typescript-eslint/no-unused-vars[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\explore.tsx[24m
+  [2m85:25[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+  [2m97:28[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\favorites.tsx[24m
+   [2m1:27[22m  [31merror[39m  'useEffect' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-unused-vars[22m
+  [2m11:46[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2m@typescript-eslint/no-explicit-any[22m
+  [2m16:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchFavorites` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\favorites.tsx:16:7
+  14 |   useFocusEffect(
+  15 |     React.useCallback(() => {
+> 16 |       fetchFavorites();
+     |       ^^^^^^^^^^^^^^ `fetchFavorites` accessed before it is declared
+  17 |     }, [])
+  18 |   );
+  19 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\favorites.tsx:20:3
+  18 |   );
+  19 |
+> 20 |   const fetchFavorites = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     try {
+     | ^^^^^^^^^
+> 22 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 43 |     }
+     | ^^^^^^^^^
+> 44 |   };
+     | ^^^^^ `fetchFavorites` is declared here
+  45 |
+  46 |   const removeFavorite = async (favoriteId: string) => {
+  47 |     try {  [2mreact-hooks/immutability[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\order\[id].tsx[24m
+   [2m11:38[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-explicit-any[22m
+   [2m15:5[22m   [31merror[39m    Error: Cannot access variable before it is declared
+
+`fetchOrderDetails` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\order\[id].tsx:15:5
+  13 |
+  14 |   useEffect(() => {
+> 15 |     fetchOrderDetails();
+     |     ^^^^^^^^^^^^^^^^^ `fetchOrderDetails` accessed before it is declared
+  16 |   }, [id]);
+  17 |
+  18 |   const fetchOrderDetails = async () => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\order\[id].tsx:18:3
+  16 |   }, [id]);
+  17 |
+> 18 |   const fetchOrderDetails = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |     try {
+     | ^^^^^^^^^
+> 20 |       const { data, error } = await supabase
+     ΓÇª
+     | ^^^^^^^^^
+> 33 |     }
+     | ^^^^^^^^^
+> 34 |   };
+     | ^^^^^ `fetchOrderDetails` is declared here
+  35 |
+  36 |   const getStatusColor = (status: string) => {
+  37 |     switch (status) {  [2mreact-hooks/immutability[22m
+   [2m16:6[22m   [33mwarning[39m  React Hook useEffect has a missing dependency: 'fetchOrderDetails'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   [2mreact-hooks/exhaustive-deps[22m
+   [2m66:55[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-explicit-any[22m
+  [2m105:29[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\product\[id].tsx[24m
+   [2m6:10[22m  [31merror[39m    'LinearGradient' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         [2m@typescript-eslint/no-unused-vars[22m
+  [2m15:42[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [2m@typescript-eslint/no-explicit-any[22m
+  [2m19:42[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [2m@typescript-eslint/no-explicit-any[22m
+  [2m22:5[22m   [31merror[39m    Error: Cannot access variable before it is declared
+
+`fetchProduct` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\product\[id].tsx:22:5
+  20 |
+  21 |   useEffect(() => {
+> 22 |     fetchProduct();
+     |     ^^^^^^^^^^^^ `fetchProduct` accessed before it is declared
+  23 |   }, [id]);
+  24 |
+  25 |   const fetchProduct = async () => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\product\[id].tsx:25:3
+  23 |   }, [id]);
+  24 |
+> 25 |   const fetchProduct = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |     try {
+     | ^^^^^^^^^
+> 27 |       const { data, error } = await supabase
+     ΓÇª
+     | ^^^^^^^^^
+> 60 |     }
+     | ^^^^^^^^^
+> 61 |   };
+     | ^^^^^ `fetchProduct` is declared here
+  62 |
+  63 |   const toggleFavorite = async () => {
+  64 |     const { data: { user } } = await supabase.auth.getUser();  [2mreact-hooks/immutability[22m
+  [2m23:6[22m   [33mwarning[39m  React Hook useEffect has a missing dependency: 'fetchProduct'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    [2mreact-hooks/exhaustive-deps[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\add-address.tsx[24m
+  [2m2:63[22m  [31merror[39m  'ActivityIndicator' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\my-addresses.tsx[24m
+  [2m11:46[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               [2m@typescript-eslint/no-explicit-any[22m
+  [2m16:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchAddresses` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\my-addresses.tsx:16:7
+  14 |   useFocusEffect(
+  15 |     React.useCallback(() => {
+> 16 |       fetchAddresses();
+     |       ^^^^^^^^^^^^^^ `fetchAddresses` accessed before it is declared
+  17 |     }, [])
+  18 |   );
+  19 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\my-addresses.tsx:20:3
+  18 |   );
+  19 |
+> 20 |   const fetchAddresses = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     try {
+     | ^^^^^^^^^
+> 22 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 31 |     }
+     | ^^^^^^^^^
+> 32 |   };
+     | ^^^^^ `fetchAddresses` is declared here
+  33 |
+  34 |   const setAsDefault = async (addressId: string) => {
+  35 |     try {  [2mreact-hooks/immutability[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\order-status.tsx[24m
+    [2m1:27[22m  [31merror[39m  'useEffect' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                [2m@typescript-eslint/no-unused-vars[22m
+   [2m11:40[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             [2m@typescript-eslint/no-explicit-any[22m
+   [2m16:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchOrders` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\order-status.tsx:16:7
+  14 |   useFocusEffect(
+  15 |     React.useCallback(() => {
+> 16 |       fetchOrders();
+     |       ^^^^^^^^^^^ `fetchOrders` accessed before it is declared
+  17 |     }, [])
+  18 |   );
+  19 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\order-status.tsx:20:3
+  18 |   );
+  19 |
+> 20 |   const fetchOrders = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     try {
+     | ^^^^^^^^^
+> 22 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 37 |     }
+     | ^^^^^^^^^
+> 38 |   };
+     | ^^^^^ `fetchOrders` is declared here
+  39 |
+  40 |   const handleCancelOrder = async (orderId: string) => {
+  41 |     try {  [2mreact-hooks/immutability[22m
+  [2m112:70[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\payment-methods.tsx[24m
+  [2m11:42[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      [2m@typescript-eslint/no-explicit-any[22m
+  [2m16:7[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchMethods` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\payment-methods.tsx:16:7
+  14 |   useFocusEffect(
+  15 |     React.useCallback(() => {
+> 16 |       fetchMethods();
+     |       ^^^^^^^^^^^^ `fetchMethods` accessed before it is declared
+  17 |     }, [])
+  18 |   );
+  19 |
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\payment-methods.tsx:20:3
+  18 |   );
+  19 |
+> 20 |   const fetchMethods = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |     try {
+     | ^^^^^^^^^
+> 22 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 31 |     }
+     | ^^^^^^^^^
+> 32 |   };
+     | ^^^^^ `fetchMethods` is declared here
+  33 |
+  34 |   const setAsDefault = async (methodId: string) => {
+  35 |     try {  [2mreact-hooks/immutability[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\personal-info.tsx[24m
+  [2m28:5[22m  [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\personal-info.tsx:28:5
+  26 |
+  27 |   useEffect(() => {
+> 28 |     fetchProfile();
+     |     ^^^^^^^^^^^^ `fetchProfile` accessed before it is declared
+  29 |   }, []);
+  30 |
+  31 |   const fetchProfile = async () => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\profile\personal-info.tsx:31:3
+  29 |   }, []);
+  30 |
+> 31 |   const fetchProfile = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 32 |     try {
+     | ^^^^^^^^^
+> 33 |       const { data: { user } } = await supabase.auth.getUser();
+     ΓÇª
+     | ^^^^^^^^^
+> 56 |     }
+     | ^^^^^^^^^
+> 57 |   };
+     | ^^^^^ `fetchProfile` is declared here
+  58 |
+  59 |   const handleImageSelect = async () => {
+  60 |     const result = await ImagePicker.launchImageLibraryAsync({  [2mreact-hooks/immutability[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx[24m
+  [2m28:20[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx:28:20
+  26 |   const [focusedField, setFocusedField] = useState<string | null>(null);
+  27 |
+> 28 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  29 |   const slideAnim = useRef(new Animated.Value(30)).current;
+  30 |
+  31 |   useEffect(() => {                                                                                                                [2mreact-hooks/refs[22m
+  [2m29:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx:29:21
+  27 |
+  28 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 29 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  30 |
+  31 |   useEffect(() => {
+  32 |     Animated.parallel([                                                                                                                                                               [2mreact-hooks/refs[22m
+  [2m29:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx:29:21
+  27 |
+  28 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 29 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  30 |
+  31 |   useEffect(() => {
+  32 |     Animated.parallel([                                                                                                                                                               [2mreact-hooks/refs[22m
+  [2m29:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx:29:21
+  27 |
+  28 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 29 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  30 |
+  31 |   useEffect(() => {
+  32 |     Animated.parallel([                                                                                                                                                               [2mreact-hooks/refs[22m
+  [2m36:6[22m   [33mwarning[39m  React Hook useEffect has missing dependencies: 'fadeAnim' and 'slideAnim'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           [2mreact-hooks/exhaustive-deps[22m
+  [2m43:41[22m  [31merror[39m    Unnecessary escape character: \[                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2mno-useless-escape[22m
+  [2m43:58[22m  [31merror[39m    Unnecessary escape character: \/                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        [2mno-useless-escape[22m
+  [2m82:35[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx:82:35
+  80 |             </TouchableOpacity>
+  81 |
+> 82 |             <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  83 |               <View style={styles.header}>
+  84 |                 <View style={styles.logoMini}>
+  85 |                   <Text style={styles.logoMiniText}>BB</Text>  [2mreact-hooks/refs[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx[24m
+   [2m23:20[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx:23:20
+  21 |   const [focusedField, setFocusedField] = useState<string | null>(null);
+  22 |
+> 23 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+     |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  24 |   const slideAnim = useRef(new Animated.Value(30)).current;
+  25 |
+  26 |   useEffect(() => {                                                                                                                                                                                            [2mreact-hooks/refs[22m
+   [2m24:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx:24:21
+  22 |
+  23 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 24 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  25 |
+  26 |   useEffect(() => {
+  27 |     Animated.parallel([                                                                                                                                                                                                                                           [2mreact-hooks/refs[22m
+   [2m24:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx:24:21
+  22 |
+  23 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 24 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  25 |
+  26 |   useEffect(() => {
+  27 |     Animated.parallel([                                                                                                                                                                                                                                           [2mreact-hooks/refs[22m
+   [2m24:21[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx:24:21
+  22 |
+  23 |   const fadeAnim = useRef(new Animated.Value(0)).current;
+> 24 |   const slideAnim = useRef(new Animated.Value(30)).current;
+     |                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  25 |
+  26 |   useEffect(() => {
+  27 |     Animated.parallel([                                                                                                                                                                                                                                           [2mreact-hooks/refs[22m
+   [2m31:6[22m   [33mwarning[39m  React Hook useEffect has missing dependencies: 'fadeAnim' and 'slideAnim'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            [2mreact-hooks/exhaustive-deps[22m
+   [2m59:35[22m  [31merror[39m    Error: Cannot access refs during render
+
+React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx:59:35
+  57 |           <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+  58 |
+> 59 |             <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
+     |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render
+  60 |               {/* Header */}
+  61 |               <View style={styles.header}>
+  62 |                 <View style={styles.logoMini}>  [2mreact-hooks/refs[22m
+  [2m150:49[22m  [31merror[39m    Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\components\animated-icon.tsx[24m
+  [2m87:44[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+  [2m92:45[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\components\animated-icon.web.tsx[24m
+  [2m61:44[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+  [2m69:45[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\components\app-tabs.tsx[24m
+  [2m19:16[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+  [2m27:16[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\components\themed-view.tsx[24m
+  [2m12:37[22m  [31merror[39m  'lightColor' is defined but never used  [2m@typescript-eslint/no-unused-vars[22m
+  [2m12:49[22m  [31merror[39m  'darkColor' is defined but never used   [2m@typescript-eslint/no-unused-vars[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\components\web-badge.tsx[24m
+  [2m22:15[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+  [2m23:15[22m  [31merror[39m  A `require()` style import is forbidden  [2m@typescript-eslint/no-require-imports[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\hooks\use-color-scheme.web.ts[24m
+  [2m11:5[22m  [31merror[39m  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\hooks\use-color-scheme.web.ts:11:5
+   9 |
+  10 |   useEffect(() => {
+> 11 |     setHasHydrated(true);
+     |     ^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  12 |   }, []);
+  13 |
+  14 |   const colorScheme = useRNColorScheme();  [2mreact-hooks/set-state-in-effect[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\src\App.tsx[24m
+  [2m28:42[22m  [31merror[39m  Unexpected any. Specify a different type  [2m@typescript-eslint/no-explicit-any[22m
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\src\components\Sidebar.tsx[24m
+   [2m3:66[22m  [31merror[39m  'HelpCircle' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       [2m@typescript-eslint/no-unused-vars[22m
+   [2m9:42[22m  [31merror[39m  Unexpected any. Specify a different type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     [2m@typescript-eslint/no-explicit-any[22m
+  [2m12:5[22m   [31merror[39m  Error: Cannot access variable before it is declared
+
+`fetchProfile` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\src\components\Sidebar.tsx:12:5
+  10 |
+  11 |   useEffect(() => {
+> 12 |     fetchProfile();
+     |     ^^^^^^^^^^^^ `fetchProfile` accessed before it is declared
+  13 |   }, []);
+  14 |
+  15 |   const fetchProfile = async () => {
+
+D:\Downloads\Balai-Basics-main\Balai-Basics-main\src\components\Sidebar.tsx:15:3
+  13 |   }, []);
+  14 |
+> 15 |   const fetchProfile = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |     const { data: { user } } = await supabase.auth.getUser();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |     if (user) {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |       const { data } = await supabase.from('profiles').select('*').eq('id', user.id).single();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 19 |       if (data) setProfile(data);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 20 |     }
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 21 |   };
+     | ^^^^^ `fetchProfile` is declared here
+  22 |
+  23 |   const handleLogout = async () => {
+  24 |     await supabase.auth.signOut();  [2mreact-hooks/immutability[22m
+
+[31m[1mΓ£û 89 problems (83 errors, 6 warnings)[22m[39m
+[31m[1m  0 errors and 1 warning potentially fixable with the `--fix` option.[22m[39m
+[0m

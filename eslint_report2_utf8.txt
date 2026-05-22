@@ -1,0 +1,19 @@
+﻿[0m
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\.expo\types\router.d.ts[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\admin-signin.tsx[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\ar-viewer.tsx[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\signup.tsx[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[4mD:\Downloads\Balai-Basics-main\Balai-Basics-main\mobile\src\app\user-signin.tsx[24m
+  [2m1:1[22m  [33mwarning[39m  Unused eslint-disable directive (no problems were reported)
+
+[33m[1mΓ£û 5 problems (0 errors, 5 warnings)[22m[39m
+[33m[1m  0 errors and 5 warnings potentially fixable with the `--fix` option.[22m[39m
+[0m
